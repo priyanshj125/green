@@ -1,8 +1,9 @@
 # ── Web framework ───────────────────────────────────────────────────────────
 fastapi
 uvicorn[standard]
+starlette<0.47.0
 python-multipart
-sse-starlette
+sse-starlette<3.1
 
 # ── Agentic orchestration ────────────────────────────────────────────────────
 langgraph

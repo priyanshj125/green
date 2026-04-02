@@ -44,6 +44,7 @@ cp .env.example .env
 docker-compose up --build
 ```
 
+
 - **Frontend:** http://localhost:3000
 - **Backend API:** http://localhost:8000/docs
 
@@ -55,7 +56,7 @@ docker-compose up --build
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-playwright install chromium   # for Crawl4AI stealth browser
+playwright install chromium  
 uvicorn main:app --reload
 ```
 

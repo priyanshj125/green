@@ -282,4 +282,16 @@ async def _run_social_monitor_async(state: SwarmState) -> dict:
 
 def run_social_monitor(state: SwarmState) -> dict:
     """LangGraph node: Agent A2 — Social Monitor (sync wrapper)."""
-    return asyncio.run(_run_social_monitor_async(state))
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        loop = None
+
+    if loop and loop.is_running():
+        # Already inside an async context (LangGraph) — schedule on existing loop
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor() as pool:
+            future = pool.submit(asyncio.run, _run_social_monitor_async(state))
+            return future.result()
+    else:
+        return asyncio.run(_run_social_monitor_async(state))

@@ -11,17 +11,17 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 
 # Install Python deps
-COPY requirements.txt .
+COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Install Playwright browser for Crawl4AI stealth mode
 RUN playwright install chromium --with-deps
 
-# Copy backend source
-COPY . .
+# Copy backend source into /app/backend/ (preserve package structure)
+COPY backend/ ./backend/
 
-# Copy agents (mounted via volume in dev, copied in prod)
-COPY ../agents ./agents
+# Copy agents
+COPY agents/ ./agents
 
 EXPOSE 8000
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
