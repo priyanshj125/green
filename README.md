@@ -99,3 +99,4 @@ PDF claim contradicted by Social post  → 🔴 DISCREPANCY FLAG
 Claim confirmed by ChromaDB benchmark  → 🟢 VERIFIED
 ```
 # greenwashing-swarm
+# green
