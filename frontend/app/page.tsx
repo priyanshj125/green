@@ -25,8 +25,8 @@ export default function HomePage() {
     try {
       const { job_id } = await uploadPDF(file, companyUrl || undefined);
       router.push(`/dashboard?job_id=${job_id}`);
-    } catch (e: any) {
-      setError(e.message);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Failed to start analysis.");
     } finally { setLoading(false); }
   };
 

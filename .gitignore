@@ -38,6 +38,8 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+!frontend/lib/
+!frontend/lib/api.ts
 
 # Virtual Environment
 venv/

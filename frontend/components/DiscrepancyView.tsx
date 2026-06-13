@@ -45,7 +45,7 @@ export default function DiscrepancyView({ claims }: Props) {
                     📄 PDF / OFFICIAL REPORT
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: "#e2e8f0" }}>"{pair.pdf_claim}"</p>
+                <p className="text-sm leading-relaxed" style={{ color: "#e2e8f0" }}>&ldquo;{pair.pdf_claim}&rdquo;</p>
                 <div className="mt-3 flex items-center gap-1.5">
                   <div className="w-1.5 h-1.5 rounded-full" style={{ background: "#60a5fa" }} />
                   <span className="text-xs" style={{ color: "#475569" }}>A1 Harvester — PDF extraction</span>
@@ -59,7 +59,7 @@ export default function DiscrepancyView({ claims }: Props) {
                     🌐 SOCIAL MEDIA / PR
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: "#e2e8f0" }}>"{pair.social_claim}"</p>
+                <p className="text-sm leading-relaxed" style={{ color: "#e2e8f0" }}>&ldquo;{pair.social_claim}&rdquo;</p>
                 <div className="mt-3 flex items-center gap-1.5">
                   <div className="w-1.5 h-1.5 rounded-full" style={{ background: "#a78bfa" }} />
                   <span className="text-xs" style={{ color: "#475569" }}>A2 Social Monitor — scroll capture</span>

@@ -45,7 +45,7 @@ export default function SourceComparison({ auditResults, factResults }: Props) {
                 <p className="text-xs font-semibold mb-2 uppercase tracking-wider" style={{ color: "#3b82f6" }}>
                   🏢 Company Claim
                 </p>
-                <p className="text-sm leading-relaxed" style={{ color: "#e2e8f0" }}>"{a.text}"</p>
+                <p className="text-sm leading-relaxed" style={{ color: "#e2e8f0" }}>&ldquo;{a.text}&rdquo;</p>
                 <div className="mt-3 flex items-center gap-2">
                   <div className="h-1 rounded-full flex-1" style={{ background: "#1e2d40" }}>
                     <div style={{

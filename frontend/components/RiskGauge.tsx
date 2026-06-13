@@ -28,12 +28,6 @@ export default function RiskGauge({ value, band }: Props) {
   const R = 70, CX = 90, CY = 90;
   const startAngle = -210;
   const sweep = 240;
-  const angleDeg = startAngle + (animated / 100) * sweep;
-  const toRad = (d: number) => (d * Math.PI) / 180;
-  const arc = (angle: number) => ({
-    x: CX + R * Math.cos(toRad(angle)),
-    y: CY + R * Math.sin(toRad(angle)),
-  });
 
   // Color gradient based on value
   const color = animated >= 70 ? "#ef4444" : animated >= 45 ? "#f59e0b" : animated >= 20 ? "#fbbf24" : "#10b981";

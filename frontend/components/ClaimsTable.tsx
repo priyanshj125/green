@@ -48,7 +48,7 @@ export default function ClaimsTable({ auditResults, factResults }: Props) {
         ))}
         <div className="ml-auto flex items-center gap-2">
           <span className="text-xs" style={{ color: "#475569" }}>Sort by:</span>
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value as any)}
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value as "risk" | "sentiment")}
             className="text-xs px-2 py-1 rounded-lg outline-none"
             style={{ background: "#111827", color: "#94a3b8", border: "1px solid #1e2d40" }}>
             <option value="risk">Risk Level</option>

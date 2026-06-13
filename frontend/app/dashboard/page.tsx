@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { pollResult, subscribeToStatus, AnalysisResult, TrailEntry } from "@/lib/api";
 import RiskGauge from "@/components/RiskGauge";
@@ -19,6 +20,7 @@ function DashboardContent() {
   const [trail, setTrail] = useState<TrailEntry[]>([]);
   const [status, setStatus] = useState("queued");
   const [activeTab, setActiveTab] = useState<"claims" | "discrepancy" | "sources">("claims");
+  type TabId = "claims" | "discrepancy" | "sources";
 
   const addTrail = useCallback((e: TrailEntry) => setTrail((t) => [...t, e]), []);
 
@@ -44,14 +46,19 @@ function DashboardContent() {
 
   const report = result?.final_report;
   const discrepancyClaims = result?.audit_results.filter((a) => a.discrepancy_flag) || [];
+  const tabs: Array<{ id: TabId; label: string }> = [
+    { id: "claims", label: "📋 Claims Table" },
+    { id: "discrepancy", label: `⚡ Discrepancies (${discrepancyClaims.length})` },
+    { id: "sources", label: "🔍 Source Comparison" },
+  ];
 
   return (
     <div className="min-h-screen" style={{ background: "var(--bg-base)" }}>
       {/* Top bar */}
       <header className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid var(--border)" }}>
-        <a href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <span className="text-lg font-extrabold gradient-text">Greenwash Swarm</span>
-        </a>
+        </Link>
         <div className="flex items-center gap-3">
           <span className="text-xs px-3 py-1 rounded-full font-mono" style={{ background: "#111827", color: "#475569", border: "1px solid #1e2d40" }}>
             job: {jobId.slice(0, 8)}…
@@ -106,12 +113,8 @@ function DashboardContent() {
         {result && (
           <div>
             <div className="flex gap-1 mb-4 p-1 rounded-lg" style={{ background: "#111827", width: "fit-content" }}>
-              {[
-                { id: "claims", label: "📋 Claims Table" },
-                { id: "discrepancy", label: `⚡ Discrepancies (${discrepancyClaims.length})` },
-                { id: "sources", label: "🔍 Source Comparison" },
-              ].map((tab) => (
-                <button key={tab.id} onClick={() => setActiveTab(tab.id as any)}
+              {tabs.map((tab) => (
+                <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                   className="px-4 py-2 rounded-md text-xs font-semibold transition-all"
                   style={{
                     background: activeTab === tab.id ? "#1e2d40" : "transparent",

@@ -14,7 +14,7 @@ const AGENTS = [
   { id: "judge", label: "D Judge", icon: "⚖️", color: "#34d399" },
 ];
 
-function getAgentStatus(agentId: string, trail: TrailEntry[], isDone: boolean) {
+function getAgentStatus(agentId: string, trail: TrailEntry[]) {
   const entries = trail.filter((e) => e.agent === agentId);
   if (entries.length === 0) return "waiting";
   const last = entries[entries.length - 1];
@@ -38,8 +38,8 @@ export default function AgentStatusFeed({ trail, status }: Props) {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
-        {AGENTS.map((agent, i) => {
-          const agentStatus = getAgentStatus(agent.id, trail, isDone);
+        {AGENTS.map((agent) => {
+          const agentStatus = getAgentStatus(agent.id, trail);
           const agentTrail = trail.filter((e) => e.agent === agent.id);
           const lastEntry = agentTrail[agentTrail.length - 1];
 
