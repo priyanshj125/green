@@ -1,4 +1,6 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api";
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL ??
+  (process.env.NODE_ENV === "development" ? "http://localhost:8000/api" : "/api");
 
 export interface DiscrepancyPair {
   pdf_claim: string;
@@ -129,7 +131,9 @@ export function subscribeToStatus(
       const entry = JSON.parse((evt as MessageEvent).data) as TrailEntry;
       onTrail(entry);
     } catch {
-      // Ignore malformed events
+      if (process.env.NODE_ENV !== "production") {
+        console.warn("Malformed trail SSE payload received.");
+      }
     }
   });
 
@@ -142,7 +146,9 @@ export function subscribeToStatus(
         onDone?.();
       }
     } catch {
-      // Ignore malformed events
+      if (process.env.NODE_ENV !== "production") {
+        console.warn("Malformed status SSE payload received.");
+      }
     }
   });
 
